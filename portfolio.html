@@ -4,402 +4,290 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nancy L | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+html { scroll-behavior:smooth; }
+body { color:#1f2937; }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+a { text-decoration:none; }
+
+.site-header {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(15,23,42,0.85); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.site-header nav {
+  max-width:1200px; margin:auto; padding:16px 30px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.logo { font-size:24px; font-weight:800; color:#fff; letter-spacing:.5px; }
+.logo span { color:#38bdf8; }
+.site-header ul { display:flex; list-style:none; gap:26px; }
+.site-header ul a { color:#cbd5e1; font-weight:500; font-size:15px; transition:.25s; }
+.site-header ul a:hover { color:#38bdf8; }
+
+section { padding:120px 8% 100px; position:relative; overflow:hidden; }
+
+.bg-light {
+  background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);
+}
+.bg-dark {
+  background:
+    radial-gradient(1200px 600px at 10% 10%,#1e3a8a 0%,transparent 60%),
+    radial-gradient(900px 500px at 90% 80%,#0ea5e9 0%,transparent 55%),
+    linear-gradient(180deg,#0b1224 0%,#0f172a 100%);
+  color:#e2e8f0;
 }
 
-html{
-    scroll-behavior:smooth;
+.title { text-align:center; font-size:38px; font-weight:700; margin-bottom:40px; color:#0f172a; }
+.title.light { color:#f1f5f9; }
+.title span { color:#2563eb; }
+.subtitle { text-align:center; font-size:20px; font-weight:600; margin:10px 0 24px; color:#2563eb; }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; align-items:center; }
+.hero-inner {
+  width:100%; max-width:1200px; margin:auto; display:flex; gap:60px;
+  align-items:center; justify-content:space-between; flex-wrap:wrap;
+}
+.hero-content { max-width:600px; }
+.hero-content h3 { color:#94a3b8; font-weight:400; font-size:22px; }
+.hero-content h1 {
+  font-size:72px; font-weight:800; line-height:1.05;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  margin:8px 0;
+}
+.hero-content h2 { font-size:24px; color:#cbd5e1; font-weight:500; margin-bottom:18px; }
+.hero-content h2 .accent { color:#38bdf8; }
+.hero-content p { color:#94a3b8; line-height:1.8; margin-bottom:28px; max-width:520px; }
+.cta { display:flex; gap:14px; flex-wrap:wrap; }
+.btn {
+  display:inline-block; padding:13px 28px; border-radius:10px; font-weight:600;
+  transition:.25s; font-size:15px;
+}
+.btn-primary {
+  background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff;
+  box-shadow:0 10px 30px rgba(56,189,248,.35);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(56,189,248,.5); }
+.btn-ghost { border:1.5px solid #38bdf8; color:#38bdf8; }
+.btn-ghost:hover { background:#38bdf8; color:#0f172a; }
+
+.avatar { position:relative; width:320px; height:320px; }
+.avatar-ring {
+  position:absolute; inset:-12px; border-radius:50%;
+  background:conic-gradient(from 0deg,#38bdf8,#a78bfa,#38bdf8);
+  animation:spin 8s linear infinite; filter:blur(2px); opacity:.85;
+}
+.avatar-circle {
+  position:absolute; inset:0; border-radius:50%;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  display:flex; align-items:center; justify-content:center;
+  font-size:96px; font-weight:800; color:#38bdf8;
+  border:4px solid #0f172a;
+  box-shadow:inset 0 0 60px rgba(56,189,248,.2);
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:.4; pointer-events:none; }
+.blob-1 { width:400px; height:400px; background:#6366f1; top:-100px; right:-100px; }
+.blob-2 { width:300px; height:300px; background:#0ea5e9; bottom:-80px; left:-80px; }
+
+/* CARDS */
+.card {
+  background:#fff; padding:28px; border-radius:18px;
+  box-shadow:0 10px 30px rgba(15,23,42,.06);
+  border:1px solid rgba(15,23,42,.05);
+  transition:.3s;
+}
+.card:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(15,23,42,.1); }
+.card h3, .card h4 { color:#0f172a; margin-bottom:8px; }
+.card p { color:#475569; line-height:1.6; }
+
+.glass {
+  background:rgba(255,255,255,0.06); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.12); color:#e2e8f0;
+}
+.glass h3, .glass h4 { color:#f1f5f9; }
+.glass p { color:#cbd5e1; }
+
+.about-card { max-width:900px; margin:auto; }
+.about-card p { font-size:17px; line-height:1.9; }
+
+.education-box {
+  max-width:1000px; margin:auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;
+}
+.chip {
+  display:inline-block; margin-top:12px; padding:6px 14px; border-radius:30px;
+  background:rgba(56,189,248,.15); color:#38bdf8;
+  font-size:13px; font-weight:600;
 }
 
-body{
-    background:#f8fafc;
-    color:#333;
+.skill-container { text-align:center; max-width:900px; margin:auto; }
+.skill-container span {
+  display:inline-block;
+  background:linear-gradient(135deg,#2563eb,#6366f1); color:#fff;
+  padding:10px 22px; border-radius:30px; margin:6px; font-weight:500;
+  box-shadow:0 6px 16px rgba(37,99,235,.25); transition:.25s;
 }
+.skill-container span:hover { transform:translateY(-3px) scale(1.05); }
 
-header{
-    position:fixed;
-    top:0;
-    width:100%;
-    background:white;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    z-index:1000;
+.grid {
+  max-width:1100px; margin:auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px;
 }
+.soft h4 { color:#2563eb; font-size:18px; }
 
-nav{
-    max-width:1200px;
-    margin:auto;
-    padding:18px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
+.contact { text-align:center; }
+.contact p { margin:14px 0; font-size:17px; color:#cbd5e1; }
+.contact a { color:#38bdf8; font-weight:500; }
+.contact a:hover { text-decoration:underline; }
 
-.logo{
-    font-size:28px;
-    font-weight:700;
-    color:#2563eb;
-}
-
-nav ul{
-    display:flex;
-    list-style:none;
-    gap:25px;
-}
-
-nav ul li a{
-    text-decoration:none;
-    color:#333;
-    font-weight:500;
-    transition:0.3s;
-}
-
-nav ul li a:hover{
-    color:#2563eb;
-}
-
-section{
-    padding:100px 10%;
-}
-
-.title{
-    text-align:center;
-    color:#2563eb;
-    margin-bottom:40px;
-    font-size:35px;
-}
-
-.hero{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:70px;
-    flex-wrap:wrap;
-}
-
-.hero img{
-    width:320px;
-    height:320px;
-    border-radius:50%;
-    object-fit:cover;
-    border:8px solid #2563eb;
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
-}
-
-.hero-content{
-    max-width:600px;
-}
-
-.hero-content h3{
-    font-size:24px;
-}
-
-.hero-content h1{
-    font-size:65px;
-    color:#2563eb;
-}
-
-.hero-content h2{
-    font-size:28px;
-    margin:15px 0;
-}
-
-.hero-content p{
-    line-height:1.8;
-    margin-bottom:25px;
-}
-
-.btn{
-    display:inline-block;
-    background:#2563eb;
-    color:white;
-    padding:12px 30px;
-    border-radius:8px;
-    text-decoration:none;
-}
-
-.card{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-}
-
-.education-box{
-    display:grid;
-    gap:20px;
-}
-
-.skill-container{
-    text-align:center;
-}
-
-.skill-container span{
-    display:inline-block;
-    background:#2563eb;
-    color:white;
-    padding:10px 18px;
-    border-radius:30px;
-    margin:8px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.contact{
-    text-align:center;
-}
-
-.contact p{
-    margin:15px 0;
-    font-size:18px;
-}
-
-.contact a{
-    text-decoration:none;
-    color:#2563eb;
-}
-
-footer{
-    background:#0f172a;
-    color:white;
-    text-align:center;
-    padding:20px;
+footer {
+  background:#020617; color:#94a3b8; text-align:center; padding:24px;
+  border-top:1px solid rgba(255,255,255,.05);
 }
 
 @media(max-width:768px){
-
-.hero-content h1{
-    font-size:45px;
+  .hero-content h1 { font-size:44px; }
+  .avatar { width:240px; height:240px; }
+  .avatar-circle { font-size:72px; }
+  .site-header nav { flex-direction:column; gap:12px; padding:14px 20px; }
+  .site-header ul { flex-wrap:wrap; justify-content:center; gap:14px; }
+  section { padding:140px 6% 80px; }
+  .title { font-size:30px; }
 }
-
-.hero img{
-    width:250px;
-    height:250px;
-}
-
-nav{
-    flex-direction:column;
-}
-
-nav ul{
-    margin-top:15px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-}
-
 </style>
 </head>
-
 <body>
 
-<header>
-<nav>
-
-<div class="logo">Nancy L</div>
-
-<ul>
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#certifications">Certifications</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-</nav>
+<header class="site-header">
+  <nav>
+    <div class="logo">Nancy<span>.L</span></div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <!-- HOME -->
-
-<section class="hero" id="home">
-
-<img src="your-photo.jpg" alt="Nancy">
-
-<div class="hero-content">
-
-<h3>Hello, I'm</h3>
-
-<h1>Nancy L</h1>
-
-<h2>B.Sc. Computer Science (AI & DS) Student</h2>
-
-<p>
-Aspiring Developer passionate about Artificial Intelligence,
-Data Science, and Web Development. I enjoy learning new
-technologies and building innovative solutions that solve
-real-world problems.
-</p>
-
-<a href="#about" class="btn">Explore More</a>
-
-</div>
-
+<section class="hero bg-dark" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h3>Hello, I'm</h3>
+      <h1>Nancy L</h1>
+      <h2>B.Sc. Computer Science <span class="accent">(AI &amp; DS)</span> Student</h2>
+      <p>
+        Aspiring developer passionate about Artificial Intelligence, Data Science,
+        and Web Development. I love turning ideas into clean, useful products.
+      </p>
+      <div class="cta">
+        <a href="#about" class="btn btn-primary">Explore More</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+    <div class="avatar">
+      <div class="avatar-ring"></div>
+      <div class="avatar-circle">NL</div>
+    </div>
+  </div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 </section>
 
 <!-- ABOUT -->
-
-<section id="about">
-
-<h2 class="title">About Me</h2>
-
-<div class="card">
-
-<p>
-I am Nancy L, currently pursuing B.Sc. Computer Science
-(Artificial Intelligence & Data Science) at VET Institute
-of Arts and Science. I have a strong interest in Web
-Development, Artificial Intelligence, and Data Science.
-I enjoy learning programming languages and improving my
-technical skills through projects and continuous learning.
-My goal is to become a skilled software developer and
-create impactful technology solutions.
-</p>
-
-</div>
-
+<section id="about" class="bg-light">
+  <h2 class="title">About <span>Me</span></h2>
+  <div class="card about-card">
+    <p>
+      I am Nancy L, currently pursuing B.Sc. Computer Science (Artificial Intelligence
+      &amp; Data Science) at VET Institute of Arts and Science. I have a strong interest in
+      Web Development, AI, and Data Science. My goal is to become a skilled software
+      developer and create impactful technology solutions.
+    </p>
+  </div>
 </section>
 
 <!-- EDUCATION -->
-
-<section id="education">
-
-<h2 class="title">Education</h2>
-
-<div class="education-box">
-
-<div class="card">
-<h3>VET Institute of Arts and Science</h3>
-<p>B.Sc. Computer Science (AI & DS)</p>
-<p>2025 - Present</p>
-</div>
-
-<div class="card">
-<h3>Carmel Matric Higher Secondary School</h3>
-<p>Higher Education (11th & 12th)</p>
-<p>2023 - 2025</p>
-</div>
-
-</div>
-
+<section id="education" class="bg-dark">
+  <h2 class="title light">Education</h2>
+  <div class="education-box">
+    <div class="card glass">
+      <h3>VET Institute of Arts and Science</h3>
+      <p>B.Sc. Computer Science (AI &amp; DS)</p>
+      <span class="chip">2025 — Present</span>
+    </div>
+    <div class="card glass">
+      <h3>Carmel Matric Higher Secondary School</h3>
+      <p>Higher Secondary (11th &amp; 12th)</p>
+      <span class="chip">2023 — 2025</span>
+    </div>
+  </div>
 </section>
 
 <!-- SKILLS -->
+<section id="skills" class="bg-light">
+  <h2 class="title">Skills</h2>
 
-<section id="skills">
+  <h3 class="subtitle">Technical Skills</h3>
+  <div class="skill-container">
+    <span>C</span><span>C++</span><span>Python</span>
+    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+    <span>Git</span><span>GitHub</span><span>SQL</span>
+  </div>
 
-<h2 class="title">Skills</h2>
-
-<div class="skill-container">
-
-<span>C</span>
-<span>C++</span>
-<span>HTML</span>
-<span>CSS</span>
-<span>Git</span>
-<span>GitHub</span>
-
-</div>
-
-<br><br>
-
-<div class="grid">
-
-<div class="card">Communication</div>
-<div class="card">Teamwork</div>
-<div class="card">Problem Solving</div>
-<div class="card">Time Management</div>
-
-</div>
-
+  <h3 class="subtitle" style="margin-top:50px;">Soft Skills</h3>
+  <div class="grid">
+    <div class="card soft"><h4>Communication</h4><p>Clear, friendly collaboration across teams.</p></div>
+    <div class="card soft"><h4>Teamwork</h4><p>Comfortable contributing in group projects.</p></div>
+    <div class="card soft"><h4>Problem Solving</h4><p>Breaking complex problems into steps.</p></div>
+    <div class="card soft"><h4>Time Management</h4><p>Balancing study, projects and deadlines.</p></div>
+    <div class="card soft"><h4>Adaptability</h4><p>Quick to learn new tools and frameworks.</p></div>
+    <div class="card soft"><h4>Creativity</h4><p>Designing simple, elegant solutions.</p></div>
+  </div>
 </section>
 
 <!-- CERTIFICATIONS -->
-
-<section id="certifications">
-
-<h2 class="title">Certifications</h2>
-
-<div class="grid">
-
-<div class="card">
-Front-End Web Development
-</div>
-
-<div class="card">
-Cyber Security Paper Presentation
-</div>
-
-</div>
-
+<section id="certifications" class="bg-dark">
+  <h2 class="title light">Certifications</h2>
+  <div class="grid">
+    <div class="card glass">
+      <h4>Front-End Web Development</h4>
+      <p>Hands-on certification in HTML, CSS and responsive design.</p>
+    </div>
+    <div class="card glass">
+      <h4>Cyber Security Paper Presentation</h4>
+      <p>Presented research on modern cyber-security practices.</p>
+    </div>
+  </div>
 </section>
 
 <!-- LANGUAGES -->
-
-<section>
-
-<h2 class="title">Languages</h2>
-
-<div class="skill-container">
-
-<span>English</span>
-<span>Tamil</span>
-<span>Malayalam</span>
-
-</div>
-
+<section class="bg-light">
+  <h2 class="title">Languages</h2>
+  <div class="skill-container">
+    <span>English</span><span>Tamil</span><span>Malayalam</span>
+  </div>
 </section>
 
 <!-- CONTACT -->
-
-<section id="contact" class="contact">
-
-<h2 class="title">Contact Me</h2>
-
-<p>
-📧
-<a href="mailto:nancyshyni657@gmail.com">
-nancyshyni657@gmail.com
-</a>
-</p>
-
-<p>📍 Tamil Nadu, India</p>
-
-<p>
-🔗
-<a href="https://www.linkedin.com/in/nancy-l-4235b8414/" target="_blank">
-LinkedIn Profile
-</a>
-</p>
-
-<p>
-💻
-<a href="https://github.com/nancy-2414" target="_blank">
-GitHub Profile
-</a>
-</p>
-
+<section id="contact" class="bg-dark contact">
+  <h2 class="title light">Contact Me</h2>
+  <p>&#128231; <a href="mailto:nancyshyni657@gmail.com">nancyshyni657@gmail.com</a></p>
+  <p>&#128205; Tamil Nadu, India</p>
+  <p>&#128279; <a href="https://www.linkedin.com/in/nancy-l-4235b8414/" target="_blank" rel="noreferrer">LinkedIn Profile</a></p>
+  <p>&#128187; <a href="https://github.com/nancy-2414" target="_blank" rel="noreferrer">GitHub Profile</a></p>
 </section>
 
-<footer>
-
-© 2026 Nancy L | Portfolio Website
-
-</footer>
+<footer>&copy; 2026 Nancy L | Portfolio Website</footer>
 
 </body>
 </html>
