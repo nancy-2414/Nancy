@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nancy L | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fafc;
+    color:#333;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    z-index:1000;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#2563eb;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#2563eb;
+}
+
+section{
+    padding:100px 10%;
+}
+
+.title{
+    text-align:center;
+    color:#2563eb;
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+.hero img{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    object-fit:cover;
+    border:8px solid #2563eb;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hero-content{
+    max-width:600px;
+}
+
+.hero-content h3{
+    font-size:24px;
+}
+
+.hero-content h1{
+    font-size:65px;
+    color:#2563eb;
+}
+
+.hero-content h2{
+    font-size:28px;
+    margin:15px 0;
+}
+
+.hero-content p{
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    padding:12px 30px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.education-box{
+    display:grid;
+    gap:20px;
+}
+
+.skill-container{
+    text-align:center;
+}
+
+.skill-container span{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    margin:8px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.contact a{
+    text-decoration:none;
+    color:#2563eb;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:45px;
+}
+
+.hero img{
+    width:250px;
+    height:250px;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+
+<div class="logo">Nancy L</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#certifications">Certifications</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<img src="your-photo.jpg" alt="Nancy">
+
+<div class="hero-content">
+
+<h3>Hello, I'm</h3>
+
+<h1>Nancy L</h1>
+
+<h2>B.Sc. Computer Science (AI & DS) Student</h2>
+
+<p>
+Aspiring Developer passionate about Artificial Intelligence,
+Data Science, and Web Development. I enjoy learning new
+technologies and building innovative solutions that solve
+real-world problems.
+</p>
+
+<a href="#about" class="btn">Explore More</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="card">
+
+<p>
+I am Nancy L, currently pursuing B.Sc. Computer Science
+(Artificial Intelligence & Data Science) at VET Institute
+of Arts and Science. I have a strong interest in Web
+Development, Artificial Intelligence, and Data Science.
+I enjoy learning programming languages and improving my
+technical skills through projects and continuous learning.
+My goal is to become a skilled software developer and
+create impactful technology solutions.
+</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<h2 class="title">Education</h2>
+
+<div class="education-box">
+
+<div class="card">
+<h3>VET Institute of Arts and Science</h3>
+<p>B.Sc. Computer Science (AI & DS)</p>
+<p>2025 - Present</p>
+</div>
+
+<div class="card">
+<h3>Carmel Matric Higher Secondary School</h3>
+<p>Higher Education (11th & 12th)</p>
+<p>2023 - 2025</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="title">Skills</h2>
+
+<div class="skill-container">
+
+<span>C</span>
+<span>C++</span>
+<span>HTML</span>
+<span>CSS</span>
+<span>Git</span>
+<span>GitHub</span>
+
+</div>
+
+<br><br>
+
+<div class="grid">
+
+<div class="card">Communication</div>
+<div class="card">Teamwork</div>
+<div class="card">Problem Solving</div>
+<div class="card">Time Management</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+<h2 class="title">Certifications</h2>
+
+<div class="grid">
+
+<div class="card">
+Front-End Web Development
+</div>
+
+<div class="card">
+Cyber Security Paper Presentation
+</div>
+
+</div>
+
+</section>
+
+<!-- LANGUAGES -->
+
+<section>
+
+<h2 class="title">Languages</h2>
+
+<div class="skill-container">
+
+<span>English</span>
+<span>Tamil</span>
+<span>Malayalam</span>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2 class="title">Contact Me</h2>
+
+<p>
+📧
+<a href="mailto:nancyshyni657@gmail.com">
+nancyshyni657@gmail.com
+</a>
+</p>
+
+<p>📍 Tamil Nadu, India</p>
+
+<p>
+🔗
+<a href="https://www.linkedin.com/in/nancy-l-4235b8414/" target="_blank">
+LinkedIn Profile
+</a>
+</p>
+
+<p>
+💻
+<a href="https://github.com/nancy-2414" target="_blank">
+GitHub Profile
+</a>
+</p>
+
+</section>
+
+<footer>
+
+© 2026 Nancy L | Portfolio Website
+
+</footer>
+
+</body>
+</html>
